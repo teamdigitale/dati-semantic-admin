@@ -1,6 +1,7 @@
 import type { HarvesterRunStatus } from './harvest'
 
-export type ChangeKind = 'ADDED' | 'REMOVED' | 'MODIFIED'
+/** {@code NOT_COMPUTED}: asset presente prima e dopo, ma il BE non e' riuscito a leggerlo. */
+export type ChangeKind = 'ADDED' | 'REMOVED' | 'MODIFIED' | 'NOT_COMPUTED'
 export type SemanticAssetType = 'ONTOLOGY' | 'CONTROLLED_VOCABULARY' | 'SCHEMA'
 
 export interface RunInfo {
@@ -69,6 +70,10 @@ export interface DeltaTripleStats {
  * Riferimento: backlog/GOV-AUDIT/collaudo/expected-outputs/*.json.
  */
 export interface DeltaSummary {
+  /** {@code false} quando la lettura dell'asset e' fallita: nessun dettaglio. */
+  computed?: boolean
+  reason?: string
+  failedGraphs?: string[]
   classes?: DeltaSection
   properties?: DeltaSection
   deprecated?: DeltaDeprecated

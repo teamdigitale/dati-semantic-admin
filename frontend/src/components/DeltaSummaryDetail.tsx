@@ -22,6 +22,15 @@ export default function DeltaSummaryDetail({ summary }: DeltaSummaryDetailProps)
     return <p className="admin-empty mb-0">Nessun summary disponibile per questa riga.</p>
   }
 
+  if (summary.computed === false) {
+    return (
+      <p className="admin-empty mb-0">
+        Dettaglio non calcolato: la lettura dell&apos;asset dal triplestore non è riuscita
+        {summary.failedGraphs?.length ? ` (${summary.failedGraphs.join(', ')})` : ''}.
+      </p>
+    )
+  }
+
   const sections: Array<{ label: string; data?: DeltaSection }> = [
     { label: 'Classi', data: summary.classes },
     { label: 'Proprietà', data: summary.properties },
