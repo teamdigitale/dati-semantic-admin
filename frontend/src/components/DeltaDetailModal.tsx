@@ -36,6 +36,7 @@ const CHANGE_KIND_STYLE: Record<ChangeKind, { color: string; label: string }> = 
   ADDED: { color: 'success', label: 'Aggiunto' },
   REMOVED: { color: 'danger', label: 'Rimosso' },
   MODIFIED: { color: 'warning', label: 'Modificato' },
+  NOT_COMPUTED: { color: 'secondary', label: 'Non calcolato' },
 }
 
 /**
